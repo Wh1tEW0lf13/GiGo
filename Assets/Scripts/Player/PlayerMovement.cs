@@ -11,6 +11,7 @@ namespace Player
         private bool _isGrounded;
         
         private Vector2 _playerMove;
+        private Vector3 _movement;
         private Rigidbody _rb;
         
         [SerializeField] private float playerWalkingSpeed;
@@ -27,16 +28,18 @@ namespace Player
         {
             
             _playerMove = _inputForMove.ReadValue<Vector2>();
-            Vector3 movement = new Vector3(_playerMove.x, 0, _playerMove.y);
-
-            if (!_isGrounded) return;
+            _movement = (transform.right * _playerMove.x) + (transform.forward * _playerMove.y);
             
-            Walking(movement, _rb, playerWalkingSpeed);
 
-            if (_inputForJump.WasPressedThisFrame())
+            if (_inputForJump.WasPressedThisFrame() && _isGrounded)
             {
                 Jumping(_rb, playerJumpHeight);
             }
+        }
+
+        private void FixedUpdate()
+        {
+            Walking(_movement, _rb, playerWalkingSpeed);
         }
 
         private void OnCollisionEnter(Collision collision)
