@@ -59,6 +59,7 @@ namespace Player
         }
         private void DropAction(ValuablesData item)
         {
+            _chosenItem--;
             Instantiate(item.ItemObject, transform.position, transform.rotation);
         }
     }

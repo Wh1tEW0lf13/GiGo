@@ -9,6 +9,7 @@ namespace Entities
         public float currentHealth;
         [SerializeField] protected float maxStamina = 100f;
         public float currentStamina;
+        public bool staminaRecoveryDelay = false;
         
         private void Start()
         {
@@ -26,17 +27,26 @@ namespace Entities
 
         protected void StaminaRecovery(float multiplier)
         {
-            if (currentStamina <= maxHealth)
+            if (currentStamina <= maxStamina)
             {
                 currentStamina += 1f * multiplier * Time.deltaTime;
             }
+
+            if (staminaRecoveryDelay && currentStamina > 20f)
+            {
+                staminaRecoveryDelay = false;
+            }
         }
         
-        protected bool UseStamina(float multiplier)
+        public void UseStamina(float multiplier)
         {
-            if (!(currentStamina > 0)) return false;
-            multiplier -= multiplier * Time.deltaTime;
-            return true;
+            if(currentStamina > 0)
+                currentStamina -= multiplier * Time.deltaTime;
+            if (currentStamina < 0)
+            {
+                currentStamina = 0f;
+                staminaRecoveryDelay = true;
+            }
         }
     }
 }

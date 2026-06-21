@@ -1,4 +1,5 @@
 using System;
+using Entities.Player.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,20 +9,26 @@ namespace Player
     {
         private InputAction _inputForMove;
         private InputAction _inputForJump;
+        private InputAction _inputForSprint;
         private bool _isGrounded;
         
         private Vector2 _playerMove;
         private Vector3 _movement;
         private Rigidbody _rb;
+        private PlayerVitality _playerVitality;
         
         [SerializeField] private float playerWalkingSpeed;
         [SerializeField] private float playerJumpHeight;
+        [SerializeField] private float playerSprintSpeed;
+        [SerializeField] private float playerSprintStaminaCost;
 
         void Awake()
         {
             _rb = GetComponent<Rigidbody>();
             _inputForMove = InputSystem.actions.FindAction("Move");
             _inputForJump = InputSystem.actions.FindAction("Jump");
+            _inputForSprint = InputSystem.actions.FindAction("Sprint");
+            _playerVitality = GetComponent<PlayerVitality>();
         }
 
         private void Update()
@@ -39,7 +46,13 @@ namespace Player
 
         private void FixedUpdate()
         {
-            Walking(_movement, _rb, playerWalkingSpeed);
+            if (_inputForSprint.IsInProgress() && _playerVitality.currentStamina > 0 && !_playerVitality.staminaRecoveryDelay)
+            {
+                Walking(_movement, _rb, playerSprintSpeed);
+                    _playerVitality.UseStamina(playerSprintStaminaCost);
+            }
+            else
+                Walking(_movement, _rb, playerWalkingSpeed);
         }
 
         private void OnCollisionEnter(Collision collision)
