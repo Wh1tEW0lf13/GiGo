@@ -46,6 +46,10 @@ ExportedObj/
 *.mdb
 *.opendb
 *.VC.db
+.idea/
+.plastic/
+ignore.conf
+*.log
 
 # Unity3D generated meta files
 *.pidb.meta
