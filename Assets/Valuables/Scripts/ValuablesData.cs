@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Valuables
+namespace Valuables.Scripts
 {
     [CreateAssetMenu(fileName = "NewItem", menuName = "Valuables")]
     public class ValuablesData : ScriptableObject
@@ -10,5 +10,6 @@ namespace Valuables
         public int ItemHp;
         public  float ItemWeight;
         public GameObject ItemObject;
+        public int DamageMultiply;
     }
 }

@@ -1,9 +1,7 @@
-using System;
-using Entities.Player.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Player
+namespace Entities.Player.Scripts
 {
     public class PlayerMovement : Movement
     {
@@ -33,10 +31,8 @@ namespace Player
 
         private void Update()
         {
-            
             _playerMove = _inputForMove.ReadValue<Vector2>();
             _movement = (transform.right * _playerMove.x) + (transform.forward * _playerMove.y);
-            
 
             if (_inputForJump.WasPressedThisFrame() && _isGrounded)
             {

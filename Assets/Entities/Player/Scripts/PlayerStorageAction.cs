@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using Valuables;
+using Valuables.Scripts;
 
-namespace Player
+namespace Entities.Player.Scripts
 {
-    public class PlayerGrabAction : MonoBehaviour
+    public class PlayerStoreAction : MonoBehaviour
     {
         private LayerMask _mask;
         [SerializeField] private List<ValuablesData> backpack;
@@ -14,7 +16,9 @@ namespace Player
         private InputAction _inputForDrop;
         private InputAction _inputForNext;
         private InputAction _inputForPrev;
-        [SerializeField] private int _chosenItem = 0;
+        private InputAction _hitAction;
+        [SerializeField] private int chosenItemIndex = 0;
+        private ValuablesData _chosenItem = null;
 
         private void Awake()
         {
@@ -23,6 +27,7 @@ namespace Player
             _inputForDrop = InputSystem.actions.FindAction("DropItem");
             _inputForNext = InputSystem.actions.FindAction("Next");
             _inputForPrev = InputSystem.actions.FindAction("Previous");
+            _hitAction = InputSystem.actions.FindAction("Attack");            
         }
     
         void Update()
@@ -35,33 +40,52 @@ namespace Player
                 if (_inputForInteract.WasPressedThisFrame())
                 {
                     ValuablesScript valuablesScript = hit.transform.GetComponent<ValuablesScript>();
+                    valuablesScript.valuablesData.ItemHp = valuablesScript.hp;
                     backpack.Add(valuablesScript.valuablesData);
                     Destroy(hit.transform.gameObject);
                 }
-            }
 
+                if (_hitAction.WasPressedThisFrame())
+                {
+                    if (!_chosenItem)
+                    {
+                        PlayerFightScript.Hit(hit.transform.gameObject, 1);
+                        return;
+                    }
+                    PlayerFightScript.Hit(hit.transform.gameObject, _chosenItem.DamageMultiply);
+                }
+            }
+            
             if (_inputForDrop.WasPressedThisFrame() && backpack.Count > 0)
             {
-                DropAction(backpack[_chosenItem]);
-                backpack.RemoveAt(_chosenItem);
+                DropAction(backpack[chosenItemIndex]);
+                backpack.RemoveAt(chosenItemIndex);
             }
 
             if (_inputForNext.WasPressedThisFrame() && backpack.Count > 0)
             {
-                _chosenItem++;
-                _chosenItem = Math.Clamp(_chosenItem, 0, backpack.Count - 1);
+                chosenItemIndex++;
+                chosenItemIndex = Math.Clamp(chosenItemIndex, 0, backpack.Count - 1);
+                _chosenItem = backpack[chosenItemIndex];
             }
             if (_inputForPrev.WasPressedThisFrame() && backpack.Count > 0)
             {
-                _chosenItem--;
-                _chosenItem = Math.Clamp(_chosenItem, 0, backpack.Count - 1);
+                chosenItemIndex--;
+                chosenItemIndex = Math.Clamp(chosenItemIndex, 0, backpack.Count - 1);
             }
         }
         private void DropAction(ValuablesData item)
         {
-            _chosenItem--;
-            Instantiate(item.ItemObject, transform.position, transform.rotation);
+            chosenItemIndex--;
+            GameObject itemObject = Instantiate(item.ItemObject, transform.position, transform.rotation);
+            itemObject.GetComponent<ValuablesScript>().hp = item.ItemHp;
+            if (chosenItemIndex < 0)
+            {
+                chosenItemIndex = 0;
+                _chosenItem = null;
+            }
         }
+        
     }
     
 }
