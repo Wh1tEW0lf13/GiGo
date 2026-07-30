@@ -104,3 +104,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Konfiguracja środowiska IDE (Rider / IntelliJ)
+.idea/
+
+# Pozostałości po systemie Unity Plastic SCM
+.plastic/
+
+# Konfiguracja Visual Studio
+.vsconfig
