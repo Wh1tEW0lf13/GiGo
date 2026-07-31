@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1941135768616976871}
   - component: {fileID: 9100845448088266664}
+  - component: {fileID: 3431417757801696178}
   m_Layer: 0
   m_Name: Connectors
   m_TagString: Untagged
@@ -48,6 +49,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf61c14ea6292c4418cbef6395237173, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.DoorGizmos
+--- !u!114 &3431417757801696178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147730683193524740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 412a8cc6b0cc47f44b524f6f531b2283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World.Settings.RoomSettings.ConnectorAvailability
+  isAvailable: 
 --- !u!1 &399002613507306220
 GameObject:
   m_ObjectHideFlags: 0
