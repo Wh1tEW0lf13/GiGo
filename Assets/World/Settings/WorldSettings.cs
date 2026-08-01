@@ -11,11 +11,13 @@ namespace World.Settings
     {
         private NavMeshSurface _mesh;
         [SerializeField] private int numberOfRooms;
+        [SerializeField] private int seed;
+        [SerializeField] private bool randomSeed;
 
         private void Start()
         {
             List<GameObject> allRooms = LoadRooms();
-            RoomPlacer.PlaceRooms(numberOfRooms, allRooms);
+            RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed);
             
             _mesh = GetComponent<NavMeshSurface>(); 
             _mesh.BuildNavMesh();

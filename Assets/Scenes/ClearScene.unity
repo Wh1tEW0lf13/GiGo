@@ -384,6 +384,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.WorldSettings
   numberOfRooms: 5
+  seed: 354465
+  randomSeed: 1
 --- !u!114 &1915614448
 MonoBehaviour:
   m_ObjectHideFlags: 0
