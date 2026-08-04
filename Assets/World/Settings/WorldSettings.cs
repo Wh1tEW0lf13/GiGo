@@ -13,6 +13,7 @@ namespace World.Settings
         [SerializeField] private int numberOfRooms;
         [SerializeField] private int seed;
         [SerializeField] private bool randomSeed;
+        [SerializeField] private GameObject playerPrefab;
 
         private void Start()
         {
@@ -21,6 +22,8 @@ namespace World.Settings
             
             _mesh = GetComponent<NavMeshSurface>(); 
             _mesh.BuildNavMesh();
+            
+            Instantiate(playerPrefab, transform.position + new Vector3(0,1,0), transform.rotation);
         }
 
         private static List<GameObject> LoadRooms() //Pick all available rooms prefab

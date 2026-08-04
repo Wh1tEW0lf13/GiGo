@@ -8,7 +8,7 @@ namespace Entities.Player.Scripts
         private InputAction _inputForMove;
         private InputAction _inputForJump;
         private InputAction _inputForSprint;
-        private bool _isGrounded;
+        [SerializeField] private bool _isGrounded;
         
         private Vector2 _playerMove;
         private Vector3 _movement;
