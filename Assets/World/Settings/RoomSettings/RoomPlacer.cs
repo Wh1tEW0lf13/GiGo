@@ -25,33 +25,46 @@ namespace World.Settings.RoomSettings
             //Placing all rooms
             while(_roomsNumber > 0) {
                 var actualRoom = _queueForRooms.Dequeue();
-                var connectorPlacement =  actualRoom.GetComponentInChildren<ConnectorAvailability>().connectorPlacement; //Available positions to insert a new room
-                var availablePosition = actualRoom.GetComponentInChildren<ConnectorAvailability>().isConnectorAvailable;
+                var actualRoomConnectorComponent = actualRoom.GetComponentInChildren<ConnectorAvailability>();
+                var connectors =  actualRoomConnectorComponent.connector; //Available positions to insert a new room
+                var availablePosition = actualRoomConnectorComponent.isConnectorAvailable;
                 
-                while (connectorPlacement.Count > 0)
+                actualRoomConnectorComponent.DisableTrigger();
+                
+                while (connectors.Count > 0)
                 {
                     if (_roomsNumber <= 0)
                         break;
+
+                    var connector = GetConnector(ref connectors, ref availablePosition);
+                    var connectorPosition = connector.transform.position;
+                    var connectorRotation = connector.transform.eulerAngles.y - actualRoom.transform.eulerAngles.y;
                     
-                    var position = GetConnectorPosition(ref connectorPlacement, ref actualRoom, ref availablePosition);
                     var chosenPrefab = roomsPrefabs[GetRandomIndex(numberOfPrefabs)];  //Pick position from another connector
                     
-                    var newRoom = Instantiate(chosenPrefab, position, GetRandomRotation());
-                    var newRoomAvailablePositions = newRoom.GetComponentInChildren<ConnectorAvailability>().isConnectorAvailable;
-                    var newRoomListOfConnectors = newRoom.GetComponentInChildren<ConnectorAvailability>().connectorPlacement;
+                    var newRoom = Instantiate(chosenPrefab, connectorPosition, Quaternion.Euler(0,0,0)); //
+                    var newRoomComponent = newRoom.GetComponentInChildren<ConnectorAvailability>();              //
+                    var newRoomAvailablePositions = newRoomComponent.isConnectorAvailable;              // Arrangement position and rotation of new room
+                    var newRoomListOfConnectors = newRoomComponent.connector;                                    //
                     
-                    var secondConnectorPosition = GetConnectorPosition(ref newRoomListOfConnectors, ref newRoom,
-                        ref newRoomAvailablePositions);
+                    var secondConnectorPosition = GetConnector(ref newRoomListOfConnectors,
+                        ref newRoomAvailablePositions).transform.position;
                     
                     newRoom.name = "Room" + roomsIndexName;
                     roomsIndexName++;
                     
-                    newRoom.transform.position += position - secondConnectorPosition;
-                    newRoom.GetComponentInChildren<ConnectorAvailability>().UpdateConnectorPlacement();
+                    newRoom.transform.position += connectorPosition - secondConnectorPosition;
+                    newRoom.transform.RotateAround(connectorPosition, Vector3.up, connectorRotation + 180); //TODO Ogarnąć dlaczego inne prefuby się nie rotują poprawnie
+                    newRoomComponent.UpdateConnectorPlacement();
                     
                     _queueForRooms.Enqueue(newRoom);
                     _roomsNumber--;
                 }
+            }
+
+            foreach (var room in _queueForRooms)
+            {
+                room.GetComponentInChildren<ConnectorAvailability>().DisableTrigger();
             }
         }
 
@@ -78,12 +91,13 @@ namespace World.Settings.RoomSettings
             return new Quaternion(0, Random.Range(0, 4) * 90, 0, 0);
         }
 
-        private static Vector3 GetConnectorPosition(ref List<Vector3> positions, ref GameObject connector, ref List<bool> isConnectorAvailable)
+        private static GameObject GetConnector(ref List<GameObject> con, ref List<bool> isConnectorAvailable)
         {
-            var chosenPos = Random.Range(0, positions.Count);
-            var pos = positions[chosenPos];
-            positions.RemoveAt(chosenPos);
+            var chosenPos = Random.Range(0, con.Count);
+            var pos = con[chosenPos];
+            con.RemoveAt(chosenPos);
             isConnectorAvailable[chosenPos] = false;
+            
             return pos;
         }
     }

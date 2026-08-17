@@ -61,8 +61,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 412a8cc6b0cc47f44b524f6f531b2283, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.RoomSettings.ConnectorAvailability
+  mesh: {fileID: 7108605575666522956}
   connectorPlacement: []
   isConnectorAvailable: 
+  roomsSizes: {x: 0, y: 0, z: 0}
 --- !u!1 &399002613507306220
 GameObject:
   m_ObjectHideFlags: 0
@@ -87,13 +89,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 399002613507306220}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -3, y: 0, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1941135768616976871}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &5506165033986416864
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,13 +151,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5688650962199495238}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 3, y: 0, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1941135768616976871}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &9131637105777910039
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,6 +257,9 @@ PrefabInstance:
       addedObject: {fileID: 1941135768616976871}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: ac3f5ba3e5069004a8c121ba8e86b7c0, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 8491155611679561197}
+    - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: ac3f5ba3e5069004a8c121ba8e86b7c0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2727866480930468473}
   m_SourcePrefab: {fileID: 100100000, guid: ac3f5ba3e5069004a8c121ba8e86b7c0, type: 3}
@@ -268,6 +273,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8164078558771037576, guid: ac3f5ba3e5069004a8c121ba8e86b7c0, type: 3}
   m_PrefabInstance: {fileID: 1435088254588722884}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8491155611679561197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7108605575666522956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff07602806edb145983c1fe9405abc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionController
+  isCollided: 0
 --- !u!65 &2727866480930468473
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -283,7 +301,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
