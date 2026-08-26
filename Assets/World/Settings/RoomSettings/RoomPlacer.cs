@@ -26,35 +26,39 @@ namespace World.Settings.RoomSettings
             while(_roomsNumber > 0) {
                 var actualRoom = _queueForRooms.Dequeue();
                 var actualRoomConnectorComponent = actualRoom.GetComponentInChildren<ConnectorAvailability>();
-                var connectors =  actualRoomConnectorComponent.connector; //Available positions to insert a new room
+                var actualConnectors =  actualRoomConnectorComponent.connector; //Available positions to insert a new room
                 var availablePosition = actualRoomConnectorComponent.isConnectorAvailable;
                 
                 actualRoomConnectorComponent.DisableTrigger();
                 
-                while (connectors.Count > 0)
+                while (actualConnectors.Count > 0)
                 {
                     if (_roomsNumber <= 0)
                         break;
 
-                    var connector = GetConnector(ref connectors, ref availablePosition);
-                    var connectorPosition = connector.transform.position;
-                    var connectorRotation = connector.transform.eulerAngles.y - actualRoom.transform.eulerAngles.y;
+                    var connector = GetConnector(ref actualConnectors, ref availablePosition);  //Picking one available connector from the list of connectors
+                    var oldConnectorPosition = connector.transform.position;
+                    var oldConnectorRotation = connector.transform.eulerAngles.y;
                     
-                    var chosenPrefab = roomsPrefabs[GetRandomIndex(numberOfPrefabs)];  //Pick position from another connector
+                    var chosenPrefab = roomsPrefabs[GetRandomIndex(numberOfPrefabs)];  //Picking position from another connector
                     
-                    var newRoom = Instantiate(chosenPrefab, connectorPosition, Quaternion.Euler(0,0,0)); //
+                    var newRoom = Instantiate(chosenPrefab, oldConnectorPosition, Quaternion.Euler(0,0,0)); //
                     var newRoomComponent = newRoom.GetComponentInChildren<ConnectorAvailability>();              //
                     var newRoomAvailablePositions = newRoomComponent.isConnectorAvailable;              // Arrangement position and rotation of new room
                     var newRoomListOfConnectors = newRoomComponent.connector;                                    //
                     
-                    var secondConnectorPosition = GetConnector(ref newRoomListOfConnectors,
-                        ref newRoomAvailablePositions).transform.position;
+                    var secondConnector = GetConnector(ref newRoomListOfConnectors,
+                        ref newRoomAvailablePositions);
+                    var secondConnectorPosition =  secondConnector.transform.position;
+                    var secondConnectorRotation = secondConnector.transform.eulerAngles.y;
+
+                    var newAngleRotation = oldConnectorRotation + 180 - secondConnectorRotation;
                     
                     newRoom.name = "Room" + roomsIndexName;
                     roomsIndexName++;
                     
-                    newRoom.transform.position += connectorPosition - secondConnectorPosition;
-                    newRoom.transform.RotateAround(connectorPosition, Vector3.up, connectorRotation + 180); //TODO Ogarnąć dlaczego inne prefuby się nie rotują poprawnie
+                    newRoom.transform.position += oldConnectorPosition - secondConnectorPosition;
+                    newRoom.transform.RotateAround(oldConnectorPosition, Vector3.up, newAngleRotation); //TODO Ogarnąć dlaczego inne prefuby się nie rotują poprawnie
                     newRoomComponent.UpdateConnectorPlacement();
                     
                     _queueForRooms.Enqueue(newRoom);

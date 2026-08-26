@@ -39,18 +39,6 @@ namespace World.Settings.RoomSettings
             connector = newConnectorPlacement;
         }
 
-        private static Vector3 GetObjectSize(GameObject gameObject)
-        {
-            var renderers = gameObject.GetComponents<Renderer>();
-            
-            var combinedBounds = renderers[0].bounds;
-            for (var i = 1; i < renderers.Length; i++)
-            {
-                combinedBounds.Encapsulate(renderers[i].bounds);
-            }
-            return combinedBounds.size;
-        }
-
         public void DisableTrigger()
         {
             mesh.GetComponent<CollisionController>().DisableTrigger();
