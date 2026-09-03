@@ -257,9 +257,10 @@ GameObject:
   - component: {fileID: 1915614446}
   - component: {fileID: 1915614447}
   - component: {fileID: 1915614448}
+  - component: {fileID: 1915614449}
   m_Layer: 0
   m_Name: World
-  m_TagString: Untagged
+  m_TagString: Debug
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -291,10 +292,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44df1b405c6cd8f4aa724c5307df363e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.WorldSettings
-  numberOfRooms: 10
-  seed: 1
+  numberOfRooms: 3
+  seed: 2
   randomSeed: 0
   playerPrefab: {fileID: 3072000558180714934, guid: 025d88a5fc0738944b364d015849b45d, type: 3}
+  roomLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &1915614448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,6 +331,18 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
+--- !u!114 &1915614449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915614445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 586fa677767f21040914263c983c453d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::World.Settings.RoomSettings.RoomDebugger
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

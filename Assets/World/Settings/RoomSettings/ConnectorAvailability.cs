@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace World.Settings.RoomSettings
 {
@@ -9,20 +10,20 @@ namespace World.Settings.RoomSettings
     public class ConnectorAvailability : MonoBehaviour
     {
         [SerializeField] private GameObject mesh;
-        public List<GameObject> connector = new List<GameObject>();
-        public List<bool> isConnectorAvailable = new List<bool>();
+        [SerializeField] private List<GameObject> connector;
+        private List<bool> _connectorAvailable = new List<bool>();
 
-        private void Awake()
+        /*private void Awake()
         {
             foreach (var child in transform.GetComponentsInChildren<Transform>())
             {
                 if(child == transform)
                     continue;
                 
-                isConnectorAvailable.Add(true);
                 connector.Add(child.gameObject);
+                _connectorAvailable.Add(true);
             }
-        }
+        }*/
         
         public void UpdateConnectorPlacement()
         {
@@ -32,16 +33,36 @@ namespace World.Settings.RoomSettings
             {
                 if (child == transform)
                     continue;
-                if(isConnectorAvailable[index])
-                    newConnectorPlacement.Add(child.gameObject);
+                
+                if(!_connectorAvailable[index])
+                {
+                    index++;
+                    continue;
+                }
+                newConnectorPlacement.Add(child.gameObject);
                 index++;
             }
             connector = newConnectorPlacement;
         }
 
-        public void DisableTrigger()
+        public GameObject GetConnector()
         {
-            mesh.GetComponent<CollisionController>().DisableTrigger();
+            var chosenPos = Random.Range(0, connector.Count);
+            var pos = connector[chosenPos];
+            connector.RemoveAt(chosenPos);
+            _connectorAvailable[chosenPos] = false;
+            
+            return pos;
+        }
+
+        public List<GameObject> GetListOfConnectors()
+        {
+            return connector;
+        }
+
+        public int ConnectorCount()
+        {
+            return connector.Count;
         }
     }
     

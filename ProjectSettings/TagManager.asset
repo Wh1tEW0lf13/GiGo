@@ -4,8 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Ground
   - Weapon
+  - Ground
+  - Debug
   layers:
   - Default
   - TransparentFX
@@ -13,7 +14,7 @@ TagManager:
   - Pickable
   - Water
   - UI
-  - 
+  - Ground
   - 
   - 
   - 

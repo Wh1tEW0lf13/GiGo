@@ -14,11 +14,12 @@ namespace World.Settings
         [SerializeField] private int seed;
         [SerializeField] private bool randomSeed;
         [SerializeField] private GameObject playerPrefab;
+        [SerializeField] private LayerMask roomLayerMask;
 
         private void Start()
         {
-            List<GameObject> allRooms = LoadRooms();
-            RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed);
+            var allRooms = LoadRooms();
+            RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed,  roomLayerMask);
             
             _mesh = GetComponent<NavMeshSurface>(); 
             _mesh.BuildNavMesh();
@@ -29,7 +30,7 @@ namespace World.Settings
         private static List<GameObject> LoadRooms() //Pick all available rooms prefab
         {
             var rooms = Resources.LoadAll<GameObject>("Rooms");
-            List<GameObject> listOfRooms = new List<GameObject>();
+            var listOfRooms = new List<GameObject>();
             
             foreach (var room in rooms)
             {
