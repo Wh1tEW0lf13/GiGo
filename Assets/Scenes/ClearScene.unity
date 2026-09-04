@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44df1b405c6cd8f4aa724c5307df363e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.WorldSettings
-  numberOfRooms: 3
+  numberOfRooms: 4
   seed: 2
   randomSeed: 0
   playerPrefab: {fileID: 3072000558180714934, guid: 025d88a5fc0738944b364d015849b45d, type: 3}

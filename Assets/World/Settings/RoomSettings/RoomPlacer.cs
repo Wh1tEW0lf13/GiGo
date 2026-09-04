@@ -20,7 +20,6 @@ namespace World.Settings.RoomSettings
             if(!randomSeed)
                 Random.InitState(seed);
             
-            
             RoomDebugger = GameObject.FindWithTag("Debug").GetComponent<RoomDebugger>();
             
             var numberOfPrefabs = roomsPrefabs.Count;
@@ -39,35 +38,33 @@ namespace World.Settings.RoomSettings
                     if (_roomsNumber <= 0)
                         break;
 
-                    var connector = actualRoomConnectorComponent.GetConnector();  //Picking one available connector from the list of connectors
-                    var oldConnectorPosition = connector.transform.position;
-                    var oldConnectorRotation = connector.transform.eulerAngles.y;
+                    var indexOfFirstConnector = Random.Range(0, actualRoomConnectorComponent.ConnectorCount());
+                    var connector = actualRoomConnectorComponent.GetConnector(indexOfFirstConnector);  //Picking one available connector from the list of connectors
+                    actualRoomConnectorComponent.RemoveConnector(indexOfFirstConnector);
+                    var oldConnectorTransform = connector.transform;
                     
                     var chosenPrefab = roomsPrefabs[GetRandomIndex(numberOfPrefabs)];  //Picking position from another connector
                     var prefabConnectorComponent = chosenPrefab.GetComponentInChildren<ConnectorAvailability>(); 
-                    var targetPrefabConnector = prefabConnectorComponent.GetConnector();
+                    var indexOfSecondConnector = Random.Range(0, prefabConnectorComponent.ConnectorCount());
+                    var targetPrefabConnector = prefabConnectorComponent.GetConnector(indexOfSecondConnector);
                     var newConnectorTransform = targetPrefabConnector.transform;
                     
-                    var roomSize = chosenPrefab.GetComponent<RoomSize>();
-                    //if (AvailableSpace(roomSize.width, roomSize.height , connector.transform.position,
-                    //connector.transform.rotation, roomLayerMask))
-                    //    continue;
+                    var newAngleRotation = oldConnectorTransform.eulerAngles.y + 180 - newConnectorTransform.localEulerAngles.y;
+                    var newRoomRotation = Quaternion.Euler(0, newAngleRotation, 0);
+                    var newRoomPosition = newConnectorTransform.position - chosenPrefab.transform.position;
+                    var newRoomRotatedOffset = newRoomRotation * newRoomPosition;
+                    var newRoomPositionOffset = oldConnectorTransform.position - newRoomRotatedOffset;
                     
-                    var newRoom = Instantiate(chosenPrefab, oldConnectorPosition, Quaternion.Euler(0,0,0)); //
+                    if (AvailableSpace(chosenPrefab , newRoomPositionOffset,
+                    newRoomRotation, roomLayerMask))
+                        continue;
+                    
+                    var newRoom = Instantiate(chosenPrefab, newRoomPositionOffset, newRoomRotation); //
                     var newRoomComponent = newRoom.GetComponentInChildren<ConnectorAvailability>();              //// Arrangement position and rotation of new room//
-                    
-                    var secondConnector = newRoomComponent.GetConnector();
-                    var secondConnectorPosition =  secondConnector.transform.position;
-                    Debug.Log(secondConnectorPosition);
-                    var secondConnectorRotation = secondConnector.transform.eulerAngles.y;
-
-                    var newAngleRotation = oldConnectorRotation + 180 - secondConnectorRotation;
                     
                     newRoom.name = "Room" + roomsIndexName;
                     roomsIndexName++;
                     
-                    newRoom.transform.position += oldConnectorPosition - secondConnectorPosition;
-                    newRoom.transform.RotateAround(oldConnectorPosition, Vector3.up, newAngleRotation);
                     newRoomComponent.UpdateConnectorPlacement();
                     
                     _queueForRooms.Enqueue(newRoom);
@@ -99,17 +96,29 @@ namespace World.Settings.RoomSettings
             return new Quaternion(0, Random.Range(0, 4) * 90, 0, 0);
         }
         
-        private static bool AvailableSpace(int roomWidth, int roomHeight, Vector3 connectorPos, Quaternion connectorRot, LayerMask mask)
+        private static bool AvailableSpace(GameObject roomPrefab, Vector3 connectorPos, Quaternion connectorRot, LayerMask mask)
         {
-            const float tolerance = 0.1f;
-            var roomVectorSize = new Vector3(roomWidth - tolerance, 0.1f, roomHeight - tolerance);
-            var centerPos = connectorRot * Vector3.forward;
-            connectorPos += centerPos * (roomWidth / 2f);
+            var colliders = roomPrefab.GetComponentsInChildren<BoxCollider>();
             
-            var isOccupied = Physics.CheckBox(connectorPos, roomVectorSize / 2f, connectorRot, mask);
-            RoomDebugger.SavePositions(connectorPos, roomVectorSize);
-            
-            return isOccupied;
+            foreach (var collider in colliders)
+            {
+                var centerInPrefab = collider.transform.TransformPoint(collider.center);
+                var localCenterOffset = roomPrefab.transform.InverseTransformPoint(centerInPrefab);
+                
+                var centerGlobal = connectorPos + connectorRot * localCenterOffset;
+
+                var localRotation = Quaternion.Inverse(roomPrefab.transform.rotation) * collider.transform.rotation;
+                var globalRotation = connectorRot * localRotation;
+                var size = (collider.size / 2f) * 0.99f;
+                
+                if (Physics.CheckBox(centerGlobal, size, globalRotation, mask))
+                {
+                    RoomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(1f, 0f, 0f, 0.5f));
+                    return true;
+                }
+                RoomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(0f, 1f, 0f, 0.5f));
+            }
+            return false;
         }
     }
 }

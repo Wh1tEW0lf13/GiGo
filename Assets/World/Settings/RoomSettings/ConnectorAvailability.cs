@@ -11,19 +11,7 @@ namespace World.Settings.RoomSettings
     {
         [SerializeField] private GameObject mesh;
         [SerializeField] private List<GameObject> connector;
-        private List<bool> _connectorAvailable = new List<bool>();
-
-        /*private void Awake()
-        {
-            foreach (var child in transform.GetComponentsInChildren<Transform>())
-            {
-                if(child == transform)
-                    continue;
-                
-                connector.Add(child.gameObject);
-                _connectorAvailable.Add(true);
-            }
-        }*/
+        [SerializeField] private List<bool> _connectorAvailable;
         
         public void UpdateConnectorPlacement()
         {
@@ -45,14 +33,15 @@ namespace World.Settings.RoomSettings
             connector = newConnectorPlacement;
         }
 
-        public GameObject GetConnector()
+        public GameObject GetConnector(int connectorIndex)
         {
-            var chosenPos = Random.Range(0, connector.Count);
-            var pos = connector[chosenPos];
-            connector.RemoveAt(chosenPos);
-            _connectorAvailable[chosenPos] = false;
-            
-            return pos;
+            return connector[connectorIndex];
+        }
+
+        public void RemoveConnector(int connectorIndex)
+        {
+            connector.RemoveAt(connectorIndex);
+            _connectorAvailable[connectorIndex] = false;
         }
 
         public List<GameObject> GetListOfConnectors()

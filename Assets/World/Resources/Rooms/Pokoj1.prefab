@@ -125,6 +125,7 @@ MonoBehaviour:
   connector:
   - {fileID: 5160430189169887494}
   - {fileID: 3666772535170777295}
+  _connectorAvailable: 0101
 --- !u!1001 &929084199197788115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -200,9 +201,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1022818567864743628}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 78e72f9bb98b12241aa5639e42596287, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1555497539524261249}
     - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: 78e72f9bb98b12241aa5639e42596287, type: 3}
       insertIndex: -1
       addedObject: {fileID: 532424371633229038}
@@ -213,25 +211,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8872672665272856360}
   m_SourcePrefab: {fileID: 100100000, guid: 78e72f9bb98b12241aa5639e42596287, type: 3}
---- !u!1 &10604763872885378 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 78e72f9bb98b12241aa5639e42596287, type: 3}
-  m_PrefabInstance: {fileID: 929084199197788115}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1555497539524261249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 10604763872885378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd58b66dbdd11b94bbd6bfcb530bdadf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::World.Settings.RoomSettings.RoomSize
-  width: 0
-  height: 0
 --- !u!4 &823732488066146360 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 78e72f9bb98b12241aa5639e42596287, type: 3}

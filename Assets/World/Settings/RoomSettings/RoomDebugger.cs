@@ -5,36 +5,33 @@ namespace World.Settings.RoomSettings
 {
     public class RoomDebugger : MonoBehaviour
     {
-        private List<Vector3> _roomCheckPositions = new List<Vector3>();
-        private List<Vector3> _roomCheckSizes = new List<Vector3>();
+        private struct DebugBox
+        {
+            public Vector3 Position;
+            public Vector3 Size;
+            public Quaternion Rotation;
+            public Color Color;
+        }
+
+        private List<DebugBox> _boxes = new List<DebugBox>();
+        
+        public void SavePositions(Vector3 pos, Vector3 size, Quaternion rot, Color color)
+        {
+            _boxes.Add(new DebugBox { Position = pos, Size = size, Rotation = rot,  Color = color });
+        }
+
         private void OnDrawGizmos()
         {
-            if (_roomCheckPositions == null || _roomCheckSizes == null) return;
+            Matrix4x4 oldMatrix = Gizmos.matrix;
 
-            // 2. Pobieramy długość krótszej listy, żeby uniknąć błędu "IndexOutOfRangeException", 
-            // gdybyśmy przez przypadek dodali pozycję, ale zapomnieli dodać rozmiaru.
-            int count = Mathf.Min(_roomCheckPositions.Count, _roomCheckSizes.Count);
-
-            for (int i = 0; i < count; i++)
+            foreach (var box in _boxes)
             {
-                // Ustawiamy kolor na półprzezroczysty czerwony
-                Gizmos.color = new Color(1f, 0f, 0f, 0.5f);
-
-                // Rysujemy wypełniony sześcian w zapisanej pozycji i o zapisanym rozmiarze
-                Gizmos.DrawCube(_roomCheckPositions[i], _roomCheckSizes[i]);
-
-                // Zmieniamy kolor na mocny czerwony dla krawędzi
-                Gizmos.color = Color.red;
-
-                // Rysujemy obramowanie, żeby lepiej widzieć kształt pudełka
-                Gizmos.DrawWireCube(_roomCheckPositions[i], _roomCheckSizes[i]);
+                Gizmos.color = box.Color;
+                Gizmos.matrix = Matrix4x4.TRS(box.Position, box.Rotation, Vector3.one);
+                Gizmos.DrawCube(Vector3.zero, box.Size);
             }
-        }
-        
-        public void SavePositions(Vector3 positions,  Vector3 sizes)
-        {
-            _roomCheckPositions.Add(positions);
-            _roomCheckSizes.Add(sizes);
+
+            Gizmos.matrix = oldMatrix;
         }
     }
 }
