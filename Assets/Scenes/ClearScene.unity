@@ -259,7 +259,7 @@ GameObject:
   - component: {fileID: 1915614448}
   - component: {fileID: 1915614449}
   m_Layer: 0
-  m_Name: World
+  m_Name: GameManager
   m_TagString: Debug
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -292,13 +292,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44df1b405c6cd8f4aa724c5307df363e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.WorldSettings
-  numberOfRooms: 4
+  numberOfRooms: 20
   seed: 2
   randomSeed: 0
   playerPrefab: {fileID: 3072000558180714934, guid: 025d88a5fc0738944b364d015849b45d, type: 3}
   roomLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  valuableTag: Ground
+  numberOfValuables: 10
 --- !u!114 &1915614448
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -32,14 +32,13 @@ namespace Entities.Player.Scripts
     
         void Update()
         {
-            RaycastHit hit;
             Vector3 fwd = transform.TransformDirection(Vector3.forward);
         
-            if (Physics.Raycast(transform.position, fwd, out hit, 50f, _mask))
+            if (Physics.Raycast(transform.position, fwd, out var hit, 50f, _mask))
             {
                 if (_inputForInteract.WasPressedThisFrame())
                 {
-                    ValuablesScript valuablesScript = hit.transform.GetComponent<ValuablesScript>();
+                    var valuablesScript = hit.transform.GetComponent<ValuablesScript>();
                     valuablesScript.valuablesData.ItemHp = valuablesScript.hp;
                     backpack.Add(valuablesScript.valuablesData);
                     Destroy(hit.transform.gameObject);
@@ -60,6 +59,12 @@ namespace Entities.Player.Scripts
             {
                 DropAction(backpack[chosenItemIndex]);
                 backpack.RemoveAt(chosenItemIndex);
+                chosenItemIndex--;
+                if (chosenItemIndex < 0)
+                {
+                    chosenItemIndex = 0;
+                    _chosenItem = null;
+                }
             }
 
             if (_inputForNext.WasPressedThisFrame() && backpack.Count > 0)
@@ -76,14 +81,8 @@ namespace Entities.Player.Scripts
         }
         private void DropAction(ValuablesData item)
         {
-            chosenItemIndex--;
             GameObject itemObject = Instantiate(item.ItemObject, transform.position, transform.rotation);
             itemObject.GetComponent<ValuablesScript>().hp = item.ItemHp;
-            if (chosenItemIndex < 0)
-            {
-                chosenItemIndex = 0;
-                _chosenItem = null;
-            }
         }
         
     }

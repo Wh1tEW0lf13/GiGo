@@ -11,7 +11,7 @@ namespace World.Settings.RoomSettings
     {
         [SerializeField] private GameObject mesh;
         [SerializeField] private List<GameObject> connector;
-        [SerializeField] private List<bool> _connectorAvailable;
+        [SerializeField] private List<bool> connectorAvailable;
         
         public void UpdateConnectorPlacement()
         {
@@ -22,7 +22,7 @@ namespace World.Settings.RoomSettings
                 if (child == transform)
                     continue;
                 
-                if(!_connectorAvailable[index])
+                if(!connectorAvailable[index])
                 {
                     index++;
                     continue;
@@ -41,7 +41,7 @@ namespace World.Settings.RoomSettings
         public void RemoveConnector(int connectorIndex)
         {
             connector.RemoveAt(connectorIndex);
-            _connectorAvailable[connectorIndex] = false;
+            connectorAvailable[connectorIndex] = false;
         }
 
         public List<GameObject> GetListOfConnectors()

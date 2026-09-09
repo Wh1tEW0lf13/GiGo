@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using GameManager.Settings;
 using UnityEngine;
+using World.ProceduralSpawner.RoomSpawner;
+using World.Settings.RoomSettings;
 using Random = UnityEngine.Random;
 
-namespace World.Settings.RoomSettings
+namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
 {
-    public class RoomPlacer : MonoBehaviour
+    public class RoomPlacer : WorldSettings
     {
         private static Vector3 _debugBoxCenter;
         private static Vector3 _debugBoxWidth;
@@ -13,14 +16,14 @@ namespace World.Settings.RoomSettings
         
         private static int _roomsNumber;
         private static Queue<GameObject> _queueForRooms = new Queue<GameObject>();
-        public static RoomDebugger RoomDebugger;
+        private static RoomDebugger _roomDebugger;
         
         public static void PlaceRooms(int numberOfRooms, List<GameObject> roomsPrefabs, int seed, bool randomSeed, LayerMask roomLayerMask)
         {
             if(!randomSeed)
                 Random.InitState(seed);
             
-            RoomDebugger = GameObject.FindWithTag("Debug").GetComponent<RoomDebugger>();
+            _roomDebugger = GameObject.FindWithTag("Debug").GetComponent<RoomDebugger>();
             
             var numberOfPrefabs = roomsPrefabs.Count;
             _roomsNumber = numberOfRooms;
@@ -113,10 +116,10 @@ namespace World.Settings.RoomSettings
                 
                 if (Physics.CheckBox(centerGlobal, size, globalRotation, mask))
                 {
-                    RoomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(1f, 0f, 0f, 0.5f));
+                    _roomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(1f, 0f, 0f, 0.5f));
                     return true;
                 }
-                RoomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(0f, 1f, 0f, 0.5f));
+                _roomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(0f, 1f, 0f, 0.5f));
             }
             return false;
         }
