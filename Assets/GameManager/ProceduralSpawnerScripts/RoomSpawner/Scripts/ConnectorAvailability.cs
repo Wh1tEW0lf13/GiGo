@@ -1,10 +1,7 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
-using Random = UnityEngine.Random;
 
-namespace World.Settings.RoomSettings
+namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
 {
     
     public class ConnectorAvailability : MonoBehaviour

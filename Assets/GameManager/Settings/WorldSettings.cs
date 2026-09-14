@@ -11,15 +11,25 @@ namespace GameManager.Settings
     public class WorldSettings : MonoBehaviour
     {
         private NavMeshSurface _mesh;
+        
+        [Header("World Settings")]
         [SerializeField] protected int numberOfRooms;
         [SerializeField] private int seed;
         [SerializeField] private bool randomSeed;
-        [SerializeField] private GameObject playerPrefab;
-        [SerializeField] private LayerMask roomLayerMask;
-        [SerializeField] private string valuableTag;
         [SerializeField] private int numberOfValuables;
+        [SerializeField] private string valuableTag;
+        [SerializeField] private LayerMask roomLayerMask;
+        
+        [Header("Player Start Settings")]
+        [SerializeField] private GameObject playerPrefab;
+
+        [Header("Environment Settings")] 
+        [SerializeField] private GameObject lightObject;
+        [SerializeField] private float dayTime;
+        
         private void Start()
         {
+            lightObject.transform.rotation = Quaternion.Euler(dayTime, 0f, 0f);
             var allRooms = LoadRooms();
             RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed,  roomLayerMask);
             Debug.Log("All rooms placed");
@@ -34,7 +44,6 @@ namespace GameManager.Settings
 
         private List<GameObject> LoadValuables()
         {
-            var valuables = Resources.LoadAll<GameObject>("Valuables");
             return new List<GameObject>(Resources.LoadAll<GameObject>("Valuables"));
         }
 

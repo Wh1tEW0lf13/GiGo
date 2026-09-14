@@ -8,6 +8,7 @@ TagManager:
   - Ground
   - Debug
   - ItemSpawnPoint
+  - Valuables
   layers:
   - Default
   - TransparentFX

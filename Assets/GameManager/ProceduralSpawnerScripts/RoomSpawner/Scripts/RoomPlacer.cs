@@ -64,6 +64,7 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
                     
                     var newRoom = Instantiate(chosenPrefab, newRoomPositionOffset, newRoomRotation); //
                     var newRoomComponent = newRoom.GetComponentInChildren<ConnectorAvailability>();              //// Arrangement position and rotation of new room//
+                    newRoomComponent.RemoveConnector(indexOfSecondConnector);
                     
                     newRoom.name = "Room" + roomsIndexName;
                     roomsIndexName++;
@@ -107,19 +108,22 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
             {
                 var centerInPrefab = collider.transform.TransformPoint(collider.center);
                 var localCenterOffset = roomPrefab.transform.InverseTransformPoint(centerInPrefab);
-                
+                localCenterOffset = Vector3.Scale(localCenterOffset, roomPrefab.transform.localScale);
                 var centerGlobal = connectorPos + connectorRot * localCenterOffset;
 
                 var localRotation = Quaternion.Inverse(roomPrefab.transform.rotation) * collider.transform.rotation;
                 var globalRotation = connectorRot * localRotation;
-                var size = (collider.size / 2f) * 0.99f;
                 
-                if (Physics.CheckBox(centerGlobal, size, globalRotation, mask))
+                var scaledSize = Vector3.Scale(collider.size, collider.transform.lossyScale);
+                
+                var halfExtents = (scaledSize / 2f) * 0.99f;
+                
+                if (Physics.CheckBox(centerGlobal, halfExtents, globalRotation, mask))
                 {
-                    _roomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(1f, 0f, 0f, 0.5f));
+                    _roomDebugger.SavePositions(centerGlobal, scaledSize, globalRotation, new Color(1f, 0f, 0f, 0.5f));
                     return true;
                 }
-                _roomDebugger.SavePositions(centerGlobal, collider.size, globalRotation, new Color(0f, 1f, 0f, 0.5f));
+                _roomDebugger.SavePositions(centerGlobal, scaledSize, globalRotation, new Color(0f, 1f, 0f, 0.5f));
             }
             return false;
         }
