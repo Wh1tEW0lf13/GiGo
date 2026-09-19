@@ -32,7 +32,7 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
             _roomsNumber--;
             var roomsIndexName = 1;
             //Placing all rooms
-            while(_roomsNumber > 0) {
+            while(_roomsNumber > 0 && _queueForRooms.Count > 0) {
                 var actualRoom = _queueForRooms.Dequeue();
                 var actualRoomConnectorComponent = actualRoom.GetComponentInChildren<ConnectorAvailability>();
                 

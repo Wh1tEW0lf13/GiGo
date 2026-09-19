@@ -294,9 +294,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::World.Settings.WorldSettings
   numberOfRooms: 20
   seed: 4
-  randomSeed: 0
+  randomSeed: 1
   numberOfValuables: 10
-  valuableTag: Valuables
+  valuableTag: ItemSpawnPoint
   roomLayerMask:
     serializedVersion: 2
     m_Bits: 64
