@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Items.Scripts;
+using UI.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -11,12 +13,13 @@ namespace Entities.Player.Scripts
     public class PlayerStoreAction : MonoBehaviour
     {
         private LayerMask _mask;
-        [SerializeField] private List<ValuablesData> backpack;
+        [SerializeField] private ValuablesData[] barInventory;
         private InputAction _inputForInteract;
         private InputAction _inputForDrop;
         private InputAction _inputForNext;
         private InputAction _inputForPrev;
         private InputAction _hitAction;
+        private InputAction _inputForChosenInventoryCell;
         [SerializeField] private int chosenItemIndex = 0;
         private ValuablesData _chosenItem = null;
 
@@ -27,7 +30,9 @@ namespace Entities.Player.Scripts
             _inputForDrop = InputSystem.actions.FindAction("DropItem");
             _inputForNext = InputSystem.actions.FindAction("Next");
             _inputForPrev = InputSystem.actions.FindAction("Previous");
-            _hitAction = InputSystem.actions.FindAction("Attack");            
+            _hitAction = InputSystem.actions.FindAction("Attack");
+            _inputForChosenInventoryCell = InputSystem.actions.FindAction("ScrollAction");
+            barInventory = new ValuablesData[10];
         }
     
         void Update()
@@ -38,10 +43,39 @@ namespace Entities.Player.Scripts
             {
                 if (_inputForInteract.WasPressedThisFrame())
                 {
+                    var isPicked = false;
                     var valuablesScript = hit.transform.GetComponent<ValuablesScript>();
                     valuablesScript.valuablesData.ItemHp = valuablesScript.hp;
-                    backpack.Add(valuablesScript.valuablesData);
-                    Destroy(hit.transform.gameObject);
+
+                    if (!barInventory[chosenItemIndex])
+                    {
+                        barInventory[chosenItemIndex] = valuablesScript.valuablesData;
+                        _chosenItem  = valuablesScript.valuablesData;
+                        isPicked = true;
+                    }
+                    else
+                    {
+                        for (var i = 0; i < barInventory.Length; i++)
+                        {
+                            if (!barInventory[i])
+                            {
+                                barInventory[i] = valuablesScript.valuablesData;
+                                chosenItemIndex = i;
+                                isPicked = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (isPicked)
+                    {
+                        InventoryBarScript.Instance.SetNewSlotIcon(chosenItemIndex, valuablesScript.valuablesData.Icon);                 
+                        Destroy(hit.transform.gameObject);
+                    }
+                    else
+                    {
+                        Debug.Log("All cells are occupied");
+                    }
                 }
 
                 if (_hitAction.WasPressedThisFrame())
@@ -55,36 +89,43 @@ namespace Entities.Player.Scripts
                 }
             }
             
-            if (_inputForDrop.WasPressedThisFrame() && backpack.Count > 0)
+            if (_inputForDrop.WasPressedThisFrame())
             {
-                DropAction(backpack[chosenItemIndex]);
-                backpack.RemoveAt(chosenItemIndex);
-                chosenItemIndex--;
-                if (chosenItemIndex < 0)
+                if (_chosenItem)
                 {
-                    chosenItemIndex = 0;
+                    DropAction(barInventory[chosenItemIndex]);
+                    barInventory[chosenItemIndex] =  null;
+                    InventoryBarScript.Instance.DeleteSlotIcon(chosenItemIndex);
                     _chosenItem = null;
                 }
             }
-
-            if (_inputForNext.WasPressedThisFrame() && backpack.Count > 0)
+            
+            var scrollValue = _inputForChosenInventoryCell.ReadValue<float>();
+ 
+            if (scrollValue > 0f)
             {
+                InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, false);
                 chosenItemIndex++;
-                chosenItemIndex = Math.Clamp(chosenItemIndex, 0, backpack.Count - 1);
-                _chosenItem = backpack[chosenItemIndex];
+                if (chosenItemIndex >= barInventory.Length)
+                    chosenItemIndex = 0;
+                _chosenItem = barInventory[chosenItemIndex];
+                InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, true);
             }
-            if (_inputForPrev.WasPressedThisFrame() && backpack.Count > 0)
+            else if (scrollValue < 0f)
             {
+                InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, false);
                 chosenItemIndex--;
-                chosenItemIndex = Math.Clamp(chosenItemIndex, 0, backpack.Count - 1);
+                if (chosenItemIndex < 0)
+                    chosenItemIndex = barInventory.Length - 1;
+                _chosenItem = barInventory[chosenItemIndex];
+                InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, true);
             }
-        }
-        private void DropAction(ValuablesData item)
-        {
-            GameObject itemObject = Instantiate(item.ItemObject, transform.position, transform.rotation);
-            itemObject.GetComponent<ValuablesScript>().hp = item.ItemHp;
         }
         
+        private void DropAction(ValuablesData item)
+        {
+            var itemObject = Instantiate(item.ItemObject, transform.position, transform.rotation);
+            itemObject.GetComponent<ValuablesScript>().hp = item.ItemHp;
+        }
     }
-    
 }

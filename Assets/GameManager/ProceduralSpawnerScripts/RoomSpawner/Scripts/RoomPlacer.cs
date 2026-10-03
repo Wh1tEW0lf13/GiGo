@@ -18,7 +18,8 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
         private static Queue<GameObject> _queueForRooms = new Queue<GameObject>();
         private static RoomDebugger _roomDebugger;
         
-        public static void PlaceRooms(int numberOfRooms, List<GameObject> roomsPrefabs, int seed, bool randomSeed, LayerMask roomLayerMask)
+        public static void PlaceRooms(int numberOfRooms, List<GameObject> roomsPrefabs, int seed, bool randomSeed,
+            LayerMask roomLayerMask, ref List<Vector3> itemsSpawnerPoints, string valuableSpawnerTag)
         {
             if(!randomSeed)
                 Random.InitState(seed);
@@ -53,18 +54,21 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
                     var newConnectorTransform = targetPrefabConnector.transform;
                     
                     var newAngleRotation = oldConnectorTransform.eulerAngles.y + 180 - newConnectorTransform.localEulerAngles.y;
-                    var newRoomRotation = Quaternion.Euler(0, newAngleRotation, 0);
+                    var newRoomRotation = Quaternion.Euler(0, newAngleRotation, 0); //Rotating room
+                    
                     var newRoomPosition = newConnectorTransform.position - chosenPrefab.transform.position;
                     var newRoomRotatedOffset = newRoomRotation * newRoomPosition;
-                    var newRoomPositionOffset = oldConnectorTransform.position - newRoomRotatedOffset;
+                    var newRoomPositionOffset = oldConnectorTransform.position - newRoomRotatedOffset;  //Setting room position
                     
                     if (AvailableSpace(chosenPrefab , newRoomPositionOffset,
-                    newRoomRotation, roomLayerMask))
+                    newRoomRotation, roomLayerMask)) 
                         continue;
                     
                     var newRoom = Instantiate(chosenPrefab, newRoomPositionOffset, newRoomRotation); //
                     var newRoomComponent = newRoom.GetComponentInChildren<ConnectorAvailability>();              //// Arrangement position and rotation of new room//
                     newRoomComponent.RemoveConnector(indexOfSecondConnector);
+                    
+                    itemsSpawnerPoints.AddRange(LoadItemsSpawnerPoints(newRoom, valuableSpawnerTag));
                     
                     newRoom.name = "Room" + roomsIndexName;
                     roomsIndexName++;
@@ -126,6 +130,25 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
                 _roomDebugger.SavePositions(centerGlobal, scaledSize, globalRotation, new Color(0f, 1f, 0f, 0.5f));
             }
             return false;
+        }
+
+        private static List<Vector3> LoadItemsSpawnerPoints(GameObject room, string tag)
+        {
+            var list = new List<Vector3>();
+            foreach (var child in room.transform.GetComponentsInChildren<Transform>())
+            {
+                if (!child.gameObject.CompareTag(tag)) continue;
+                
+                foreach (var spawner in child.GetComponentsInChildren<Transform>())
+                {
+                    if(spawner == child.transform)
+                        continue;
+                        
+                    list.Add(spawner.position);
+                }
+                return list;
+            }
+            return list;
         }
     }
 }

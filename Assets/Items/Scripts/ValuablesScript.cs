@@ -1,3 +1,4 @@
+using Items.Scripts;
 using UnityEngine;
 
 namespace Valuables.Scripts

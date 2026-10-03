@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace Entities.Player.Scripts
 {
@@ -8,7 +9,7 @@ namespace Entities.Player.Scripts
         private InputAction _inputForMove;
         private InputAction _inputForJump;
         private InputAction _inputForSprint;
-        [SerializeField] private bool _isGrounded;
+        [SerializeField] private bool isGrounded;
         
         private Vector2 _playerMove;
         private Vector3 _movement;
@@ -34,7 +35,7 @@ namespace Entities.Player.Scripts
             _playerMove = _inputForMove.ReadValue<Vector2>();
             _movement = (transform.right * _playerMove.x) + (transform.forward * _playerMove.y);
 
-            if (_inputForJump.WasPressedThisFrame() && _isGrounded)
+            if (_inputForJump.WasPressedThisFrame() && isGrounded)
             {
                 Jumping(_rb, playerJumpHeight);
             }
@@ -54,14 +55,14 @@ namespace Entities.Player.Scripts
         private void OnCollisionEnter(Collision collision)
         {
              if (collision.gameObject.CompareTag("Ground"))
-                 _isGrounded = true;
+                 isGrounded = true;
         }
         
 
         private void OnCollisionExit(Collision other)
         {
             if(other.gameObject.CompareTag("Ground"))
-                _isGrounded = false;
+                isGrounded = false;
         
         }
     }

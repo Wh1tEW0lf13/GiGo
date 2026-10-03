@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d42b2f74fabae54e87242590889f480, type: 3}
+  m_Name: MonitorData
+  m_EditorClassIdentifier: Assembly-CSharp::Valuables.Scripts.ValuablesData
+  ItemName: Monitor1(Clone)
+  ItemValue: 100
+  ItemHp: 100
+  ItemWeight: 5
+  ItemObject: {fileID: 8027849221776007588, guid: 9b586d948a681ea4d873840501f40a90, type: 3}
+  DamageMultiply: 2
+  Icon: {fileID: 2800000, guid: 476f2136b157d064088f3888271f7131, type: 3}

@@ -30,14 +30,20 @@ namespace GameManager.Settings
         private void Start()
         {
             lightObject.transform.rotation = Quaternion.Euler(dayTime, 0f, 0f);
+            Debug.Log("Daytime set");
+            
+            var itemsSpawnerPoints = new List<Vector3>();
+            
             var allRooms = LoadRooms();
-            RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed,  roomLayerMask);
+            RoomPlacer.PlaceRooms(numberOfRooms, allRooms, seed,  randomSeed,  roomLayerMask, ref itemsSpawnerPoints, valuableTag);
             Debug.Log("All rooms placed");
-            var allValuables = LoadValuables();
-            SpawnValuables.PlaceValuables(numberOfValuables, valuableTag, allValuables, seed, randomSeed);
             
             _mesh = GetComponent<NavMeshSurface>(); 
             _mesh.BuildNavMesh();
+            Debug.Log("Mesh built");
+            
+            var allValuables = LoadValuables();
+            SpawnValuables.PlaceValuables(numberOfValuables, itemsSpawnerPoints, allValuables, seed, randomSeed);
             
             Instantiate(playerPrefab, transform.position + new Vector3(0,1,0), transform.rotation);
         }
