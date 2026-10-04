@@ -37,7 +37,7 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false
@@ -88,13 +88,13 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "InventoryBar",
-                    "type": "Button",
+                    "name": "SwitchInventoryCell",
+                    "type": "Value",
                     "id": "90811be6-7576-4c9a-95d7-e4c325ea69c7",
-                    "expectedControlType": "",
+                    "expectedControlType": "Integer",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 },
                 {
                     "name": "ScrollAction",
@@ -477,7 +477,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -488,7 +488,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -499,7 +499,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -510,7 +510,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -521,7 +521,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -532,7 +532,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -543,7 +543,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -554,7 +554,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -565,7 +565,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -576,7 +576,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "InventoryBar",
+                    "action": "SwitchInventoryCell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

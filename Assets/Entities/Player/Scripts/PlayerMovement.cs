@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -34,13 +36,8 @@ namespace Entities.Player.Scripts
         {
             _playerMove = _inputForMove.ReadValue<Vector2>();
             _movement = (transform.right * _playerMove.x) + (transform.forward * _playerMove.y);
-
-            if (_inputForJump.WasPressedThisFrame() && isGrounded)
-            {
-                Jumping(_rb, playerJumpHeight);
-            }
         }
-
+        
         private void FixedUpdate()
         {
             if (_inputForSprint.IsInProgress() && _playerVitality.currentStamina > 0 && !_playerVitality.staminaRecoveryDelay)
@@ -52,6 +49,24 @@ namespace Entities.Player.Scripts
                 Walking(_movement, _rb, playerWalkingSpeed);
         }
 
+        private void OnEnable()
+        {
+            _inputForJump.performed += OnJump;
+        }
+
+        private void OnDisable()
+        {
+            _inputForJump.performed -= OnJump;
+        }
+
+        private void OnJump(InputAction.CallbackContext context)
+        {
+            if (isGrounded)
+            {
+                Jumping(_rb, playerJumpHeight);
+            }
+        }
+        
         private void OnCollisionEnter(Collision collision)
         {
              if (collision.gameObject.CompareTag("Ground"))

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7905720630322447231}
   - component: {fileID: 2745159941720007937}
   - component: {fileID: 6191829492311773239}
+  - component: {fileID: 7490545784037389265}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -48,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5978e15f52bf2c4cb6776028c218631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _isGrounded: 0
+  isGrounded: 0
   playerWalkingSpeed: 5
   playerJumpHeight: 5
   playerSprintSpeed: 10
@@ -99,6 +100,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!136 &7490545784037389265
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3072000558180714934}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.49745312
+  m_Height: 1.9877479
+  m_Direction: 1
+  m_Center: {x: 0, y: -0.00535357, z: -0.0025468767}
 --- !u!1 &3682071936373918205
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,7 +153,7 @@ Transform:
   m_GameObject: {fileID: 3682071936373918205}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.75, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.75, z: -0.155}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -251,7 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 836a70b44a819eb429708c0230170c09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseLook
-  sensitivity: 100
+  sensitivity: 50
 --- !u!114 &7598363546883014312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,7 +288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585588c473cc58b4f9b69c4c57c0c80f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerGrabAction
-  backpack: []
+  barInventory: []
   chosenItemIndex: 0
 --- !u!1 &4011716621491230468
 GameObject:
@@ -293,7 +317,7 @@ Transform:
   m_GameObject: {fileID: 4011716621491230468}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.645, y: -0.75, z: 0.19999999}
+  m_LocalPosition: {x: 0.645, y: -0.604, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -404,9 +428,8 @@ GameObject:
   - component: {fileID: 1792290424432713135}
   - component: {fileID: 7571033994570841444}
   - component: {fileID: 8576053322111529060}
-  - component: {fileID: 1984753753413151501}
   m_Layer: 0
-  m_Name: PlayerBody
+  m_Name: PlayerSpirit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -484,26 +507,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1984753753413151501
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9148694462821844670}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
