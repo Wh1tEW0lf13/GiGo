@@ -358,6 +358,7 @@ GameObject:
   - component: {fileID: 2011784601}
   - component: {fileID: 2011784600}
   - component: {fileID: 2011784602}
+  - component: {fileID: 2011784603}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -417,6 +418,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI.Scripts.InventoryBarScript
   defaultImage: {fileID: 2800000, guid: 568f7009210fe96408d84bda0669add0, type: 3}
   highlightImage: {fileID: 2800000, guid: 4ab352f6ef406694a9ff085fd4bce8c8, type: 3}
+--- !u!114 &2011784603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011784599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3ece7294e48fc440a34f2ee63a10b0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.Scripts.VitalityBarScript
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

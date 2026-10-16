@@ -5,24 +5,23 @@ using UI.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
-using Valuables;
-using Valuables.Scripts;
 
 namespace Entities.Player.Scripts
 {
-    public class PlayerStoreAction : MonoBehaviour
+    public class PlayerStoreAction : PlayerVitality
     {
         private LayerMask _mask;
-        [SerializeField] private ValuablesData[] barInventory;
+        [SerializeField] private InventoryItem[] _barInventory;
         private InputAction _inputForInteract;
         private InputAction _inputForDrop;
         private InputAction _inputForNext;
         private InputAction _inputForPrev;
         private InputAction _inputForAttack;
+        private InputAction _inputForConsumption;
         private InputAction _inputForSwitchInventoryCellScroll;
         private InputAction _inputForSwitchInventoryCellNumbers;
         [SerializeField] private int chosenItemIndex = 0;
-        private ValuablesData _chosenItem = null;
+        private InventoryItem _chosenItem = null;
 
         private void Awake()
         {
@@ -31,8 +30,9 @@ namespace Entities.Player.Scripts
             _inputForDrop = InputSystem.actions.FindAction("DropItem");
             _inputForSwitchInventoryCellNumbers = InputSystem.actions.FindAction("SwitchInventoryCell");
             _inputForAttack = InputSystem.actions.FindAction("Attack");
+            _inputForConsumption = InputSystem.actions.FindAction("Consumption");
             _inputForSwitchInventoryCellScroll = InputSystem.actions.FindAction("ScrollAction");
-            barInventory = new ValuablesData[10];
+            _barInventory = new InventoryItem[10];
         }
 
         private void OnEnable()
@@ -42,6 +42,7 @@ namespace Entities.Player.Scripts
             _inputForInteract.started += Interact;
             _inputForDrop.performed += DropAction;
             _inputForAttack.started += Attack;
+            _inputForConsumption.performed += Consumption;
         }
 
         private void OnDisable()
@@ -51,6 +52,7 @@ namespace Entities.Player.Scripts
             _inputForInteract.started -= Interact;
             _inputForDrop.performed -= DropAction;
             _inputForAttack.started -= Attack;
+            _inputForConsumption.performed -= Consumption;
         }
 
         private void OnSlotSwitchNumbers(InputAction.CallbackContext context)
@@ -64,7 +66,7 @@ namespace Entities.Player.Scripts
                 var barInstance = InventoryBarScript.Instance;
                 barInstance.SetDefaultSlotIcon(chosenItemIndex, false);
                 chosenItemIndex = index;
-                _chosenItem = barInventory[index];
+                _chosenItem = _barInventory[index];
                 barInstance.SetDefaultSlotIcon(index, true);
             }
         }
@@ -79,9 +81,9 @@ namespace Entities.Player.Scripts
                 {
                     InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, false);
                     chosenItemIndex++;
-                    if (chosenItemIndex >= barInventory.Length)
+                    if (chosenItemIndex >= _barInventory.Length)
                         chosenItemIndex = 0;
-                    _chosenItem = barInventory[chosenItemIndex];
+                    _chosenItem = _barInventory[chosenItemIndex];
                     InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, true);
                     break;
                 }
@@ -90,8 +92,8 @@ namespace Entities.Player.Scripts
                     InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, false);
                     chosenItemIndex--;
                     if (chosenItemIndex < 0)
-                        chosenItemIndex = barInventory.Length - 1;
-                    _chosenItem = barInventory[chosenItemIndex];
+                        chosenItemIndex = _barInventory.Length - 1;
+                    _chosenItem = _barInventory[chosenItemIndex];
                     InventoryBarScript.Instance.SetDefaultSlotIcon(chosenItemIndex, true);
                     break;
                 }
@@ -106,21 +108,20 @@ namespace Entities.Player.Scripts
             {
                 var isPicked = false;
                 var valuablesScript = hit.transform.GetComponent<ValuablesScript>();
-                valuablesScript.valuablesData.ItemHp = valuablesScript.hp;
 
-                if (!barInventory[chosenItemIndex])
+                if (_barInventory[chosenItemIndex] == null)
                 {
-                    barInventory[chosenItemIndex] = valuablesScript.valuablesData;
-                    _chosenItem = valuablesScript.valuablesData;
+                    _barInventory[chosenItemIndex] = valuablesScript.InventoryItem;
+                    _chosenItem = valuablesScript.InventoryItem;
                     isPicked = true;
                 }
                 else
                 {
-                    for (var i = 0; i < barInventory.Length; i++)
+                    for (var i = 0; i < _barInventory.Length; i++)
                     {
-                        if (!barInventory[i])
+                        if (_barInventory[i] == null)
                         {
-                            barInventory[i] = valuablesScript.valuablesData;
+                            _barInventory[i] = valuablesScript.InventoryItem;
                             chosenItemIndex = i;
                             isPicked = true;
                             break;
@@ -130,7 +131,7 @@ namespace Entities.Player.Scripts
 
                 if (isPicked)
                 {
-                    InventoryBarScript.Instance.SetNewSlotIcon(chosenItemIndex, valuablesScript.valuablesData.Icon);
+                    InventoryBarScript.Instance.SetNewSlotIcon(chosenItemIndex, valuablesScript.InventoryItem.Icon);
                     Destroy(hit.transform.gameObject);
                 }
                 else
@@ -146,26 +147,40 @@ namespace Entities.Player.Scripts
             
             if (Physics.Raycast(transform.position, fwd, out var hit, 50f, _mask))
             {
-                if (!_chosenItem)
+                if (_chosenItem == null)
                 {
                     PlayerFightScript.Hit(hit.transform.gameObject, 1);
                     return;
                 }
-                PlayerFightScript.Hit(hit.transform.gameObject, _chosenItem.DamageMultiply);
+                PlayerFightScript.Hit(hit.transform.gameObject, _chosenItem.ItemDamage);
             }
         }
 
         private void DropAction(InputAction.CallbackContext context)
         {
-            if (_chosenItem)
+            if (_chosenItem != null)
             {
-                var newItem = barInventory[chosenItemIndex];
+                var newItem = _barInventory[chosenItemIndex];
                 var itemObject = Instantiate(newItem.ItemObject, transform.position, transform.rotation);
-                itemObject.GetComponent<ValuablesScript>().hp = newItem.ItemHp;
-                barInventory[chosenItemIndex] =  null;
-                InventoryBarScript.Instance.DeleteSlotIcon(chosenItemIndex);
-                _chosenItem = null;
+                itemObject.GetComponent<ValuablesScript>().InsertStats(newItem);
+                DeleteItemFromEq();
             }
+        }
+
+        private void Consumption(InputAction.CallbackContext context)
+        {
+            if (_chosenItem is { IsFood: true })
+            {
+                ConsumeFood(_chosenItem.Food, _chosenItem.Water);
+                DeleteItemFromEq();
+            }
+        }
+        
+        private void DeleteItemFromEq()
+        {
+            _chosenItem = null;
+            _barInventory[chosenItemIndex] =  null;
+            InventoryBarScript.Instance.DeleteSlotIcon(chosenItemIndex);
         }
     }
 }

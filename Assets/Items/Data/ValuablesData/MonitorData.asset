@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d42b2f74fabae54e87242590889f480, type: 3}
-  m_Name: BottleData
+  m_Name: MonitorData
   m_EditorClassIdentifier: Assembly-CSharp::Valuables.Scripts.ValuablesData
-  ItemName: Bottle1(Clone)
-  ItemValue: 0
-  ItemHp: 0
-  ItemWeight: 0
-  ItemObject: {fileID: 4868839581729598355, guid: 1e51e8b389636c84ea12fd6596ba7d59, type: 3}
-  DamageMultiply: 0
-  Icon: {fileID: 2800000, guid: 7234ab2c44f255540834c245314caeef, type: 3}
+  itemName: Monitor
+  itemValue: 100
+  itemHp: 100
+  itemWeight: 10
+  itemObject: {fileID: 8027849221776007588, guid: 9b586d948a681ea4d873840501f40a90, type: 3}
+  itemDamage: 4
+  icon: {fileID: 2800000, guid: 476f2136b157d064088f3888271f7131, type: 3}

@@ -103,6 +103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6653142689114410567}
   - component: {fileID: 6387139822029066067}
+  - component: {fileID: 7715680482671561245}
   m_Layer: 0
   m_Name: ItemsSpawnPoints
   m_TagString: ItemSpawnPoint
@@ -139,6 +140,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1beeda6cf83e47a5bc02f84b1cb7b4b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager.ProceduralSpawnerScripts.ItemsSpawner.Scripts.SpawnerPointsLoader
+--- !u!114 &7715680482671561245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5539976848717292306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdb8331e690d6274ab73c72c5ff62988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts.ValuablesGizmos
 --- !u!1 &7862123977564153041
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +162,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6274324866417409049}
   - component: {fileID: 4528752379241869511}
+  - component: {fileID: 1691153251753106161}
   m_Layer: 0
   m_Name: Connectors
   m_TagString: Untagged
@@ -190,6 +204,18 @@ MonoBehaviour:
   - {fileID: 5482528338748477941}
   - {fileID: 3432419910088487713}
   connectorAvailable: 0101
+--- !u!114 &1691153251753106161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7862123977564153041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf61c14ea6292c4418cbef6395237173, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts.DoorGizmos
 --- !u!1 &7873308232040135644
 GameObject:
   m_ObjectHideFlags: 0

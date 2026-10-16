@@ -1,7 +1,6 @@
+using Items.Scripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Valuables;
-using Valuables.Scripts;
 
 
 namespace Entities.Player.Scripts
@@ -12,8 +11,9 @@ namespace Entities.Player.Scripts
         {
             if (hitObject.layer == LayerMask.NameToLayer("Pickable"))
             {
-                hitObject.GetComponent<ValuablesScript>().hp -= damage;
-                if (hitObject.GetComponent<ValuablesScript>().hp <= 0)
+                var item = hitObject.GetComponent<ValuablesScript>().InventoryItem;
+                item.ItemHp -= damage;
+                if (item.ItemHp <= 0)
                 {
                     Destroy(hitObject);
                 }

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace World.ProceduralSpawner.RoomSpawner
+namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
 {
     public class RoomDebugger : MonoBehaviour
     {

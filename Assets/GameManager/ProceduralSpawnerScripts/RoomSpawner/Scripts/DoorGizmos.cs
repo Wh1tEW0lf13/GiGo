@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace World.Settings.RoomSettings
+namespace GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts
 {
     public class DoorGizmos : MonoBehaviour
     {
@@ -11,7 +11,6 @@ namespace World.Settings.RoomSettings
                 Gizmos.color = Color.green;
                 Gizmos.DrawWireSphere(child.position,0.3f);
             }
-            
         }
     }
 }

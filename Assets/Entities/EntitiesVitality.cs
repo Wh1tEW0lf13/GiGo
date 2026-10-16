@@ -1,4 +1,5 @@
 using System;
+using UI.Scripts;
 using UnityEngine;
 
 namespace Entities
@@ -8,44 +9,18 @@ namespace Entities
         [SerializeField] protected float maxHealth = 100f;
         public float currentHealth;
         [SerializeField] protected float maxStamina = 100f;
-        public float currentStamina;
-        public bool staminaRecoveryDelay = false;
         
         private void Start()
         {
             currentHealth = maxHealth;
-            currentStamina = maxStamina;
         }
 
-        protected void Die()
+        protected void CheckHealth()
         {
+            VitalityBarScript.Instance.ChangeHealth(currentHealth);
             if(currentHealth <= 0)
             {
                 Debug.Log($"{gameObject.name} has died.");
-            }
-        }
-
-        protected void StaminaRecovery(float multiplier)
-        {
-            if (currentStamina <= maxStamina)
-            {
-                currentStamina += 1f * multiplier * Time.deltaTime;
-            }
-
-            if (staminaRecoveryDelay && currentStamina > 20f)
-            {
-                staminaRecoveryDelay = false;
-            }
-        }
-        
-        public void UseStamina(float multiplier)
-        {
-            if(currentStamina > 0)
-                currentStamina -= multiplier * Time.deltaTime;
-            if (currentStamina < 0)
-            {
-                currentStamina = 0f;
-                staminaRecoveryDelay = true;
             }
         }
     }

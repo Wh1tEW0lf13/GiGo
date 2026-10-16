@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7905720630322447231}
   - component: {fileID: 2745159941720007937}
   - component: {fileID: 6191829492311773239}
-  - component: {fileID: 7490545784037389265}
+  - component: {fileID: 7688455026452071317}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -49,11 +49,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5978e15f52bf2c4cb6776028c218631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  isGrounded: 0
+  currentStamina: 0
+  staminaRecoveryDelay: 0
+  staminaRecoveryTime: 3
+  maxStamina: 100
+  staminaRecoveryMultiple: 5
+  playerSprintStaminaCost: 10
   playerWalkingSpeed: 5
   playerJumpHeight: 5
   playerSprintSpeed: 10
-  playerSprintStaminaCost: 0
+  isGrounded: 0
+  flashlight: {fileID: 8765513705653692133}
 --- !u!114 &2745159941720007937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,10 +75,10 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   maxStamina: 100
-  currentStamina: 0
-  staminaRecoveryDelay: 0
-  food: 100
-  water: 100
+  maxFood: 100
+  maxWater: 100
+  _food: 100
+  _water: 100
 --- !u!54 &6191829492311773239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -100,8 +106,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!136 &7490545784037389265
-CapsuleCollider:
+--- !u!65 &7688455026452071317
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -118,11 +124,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.49745312
-  m_Height: 1.9877479
-  m_Direction: 1
-  m_Center: {x: 0, y: -0.00535357, z: -0.0025468767}
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3682071936373918205
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +292,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585588c473cc58b4f9b69c4c57c0c80f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerGrabAction
-  barInventory: []
+  maxHealth: 100
+  currentHealth: 0
+  maxStamina: 100
+  maxFood: 100
+  maxWater: 50
+  _food: 100
+  _water: 100
   chosenItemIndex: 0
 --- !u!1 &4011716621491230468
 GameObject:
@@ -301,6 +311,7 @@ GameObject:
   - component: {fileID: 1290463586589483790}
   - component: {fileID: 3323158622646104601}
   - component: {fileID: 8097273953314676810}
+  - component: {fileID: 8765513705653692133}
   m_Layer: 0
   m_Name: Lightning
   m_TagString: Untagged
@@ -334,16 +345,16 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 0.96246165, b: 0.8820755, a: 1}
-  m_Intensity: 60
-  m_Range: 30
+  m_Intensity: 20
+  m_Range: 10
   m_SpotAngle: 38.325554
-  m_InnerSpotAngle: 30.127663
+  m_InnerSpotAngle: 20
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.8
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -417,6 +428,18 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &8765513705653692133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4011716621491230468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 293e99e67e0ef13488f15d28399bf670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFlashlight
 --- !u!1 &9148694462821844670
 GameObject:
   m_ObjectHideFlags: 0

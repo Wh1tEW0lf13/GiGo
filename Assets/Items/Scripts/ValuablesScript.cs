@@ -1,17 +1,22 @@
-using Items.Scripts;
 using UnityEngine;
 
-namespace Valuables.Scripts
+namespace Items.Scripts
 {
     public class ValuablesScript : MonoBehaviour
     {
-        public ValuablesData valuablesData;
-        public int hp = 100;
+        [SerializeField] private ValuablesData valuablesData;
+        [SerializeField] private FoodData foodData;
+        public InventoryItem InventoryItem;
 
-        void Start()
+        private void Start()
         {
-            valuablesData.ItemName = gameObject.name;
+            valuablesData.itemName = gameObject.name;
+            InventoryItem = foodData != null ? new InventoryItem(valuablesData, foodData) : new InventoryItem(valuablesData);
         }
 
+        public void InsertStats(InventoryItem inventoryItem)
+        {
+            InventoryItem = inventoryItem;
+        }
     }
 }

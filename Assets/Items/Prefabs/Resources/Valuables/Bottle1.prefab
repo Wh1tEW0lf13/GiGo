@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valuables.Scripts.ValuablesScript
   valuablesData: {fileID: 11400000, guid: 873deeac65c715940be04a969e187ca1, type: 2}
-  hp: 100
+  foodData: {fileID: 11400000, guid: f21a8fc308657d34ba9d72d057f9466e, type: 2}
 --- !u!54 &7722098595155816633
 Rigidbody:
   m_ObjectHideFlags: 0
