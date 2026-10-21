@@ -37,13 +37,14 @@ namespace GameManager.ProceduralSpawnerScripts.ItemsSpawner.Scripts
             
             foreach (var collider in colliders)
             {
+                var scale = collider.transform.localScale.y;
                 switch (collider)
                 {
                     case BoxCollider boxCollider:
-                        height += boxCollider.size.y;
+                        height += boxCollider.size.y * scale;
                         break;
                     case CapsuleCollider capsuleCollider:
-                        height += capsuleCollider.height;
+                        height += capsuleCollider.height * scale;
                         break;
                 }
             }

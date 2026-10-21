@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5415d0beffbe0b843a8832dcd825f366, type: 3}
   m_Name: Water
   m_EditorClassIdentifier: Assembly-CSharp::Items.Scripts.FoodData
-  water: 100
+  water: 30
   food: 0

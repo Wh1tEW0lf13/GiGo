@@ -77,8 +77,8 @@ MonoBehaviour:
   maxStamina: 100
   maxFood: 100
   maxWater: 100
-  _food: 100
-  _water: 100
+  food: 0
+  water: 0
 --- !u!54 &6191829492311773239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -140,7 +140,6 @@ GameObject:
   - component: {fileID: 7400198196748494134}
   - component: {fileID: 2426439010199275993}
   - component: {fileID: 8691458512896151239}
-  - component: {fileID: 7598363546883014312}
   m_Layer: 0
   m_Name: PlayerPov
   m_TagString: MainCamera
@@ -280,26 +279,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseLook
   sensitivity: 50
---- !u!114 &7598363546883014312
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3682071936373918205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 585588c473cc58b4f9b69c4c57c0c80f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerGrabAction
-  maxHealth: 100
-  currentHealth: 0
-  maxStamina: 100
-  maxFood: 100
-  maxWater: 50
-  _food: 100
-  _water: 100
-  chosenItemIndex: 0
 --- !u!1 &4011716621491230468
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,8 +291,9 @@ GameObject:
   - component: {fileID: 3323158622646104601}
   - component: {fileID: 8097273953314676810}
   - component: {fileID: 8765513705653692133}
+  - component: {fileID: 8730138532696357856}
   m_Layer: 0
-  m_Name: Lightning
+  m_Name: PlayerHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -327,7 +307,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4011716621491230468}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.645, y: -0.604, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -440,6 +420,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 293e99e67e0ef13488f15d28399bf670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFlashlight
+--- !u!114 &8730138532696357856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4011716621491230468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 585588c473cc58b4f9b69c4c57c0c80f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entities.Player.Scripts.PlayerStoreAction
+  playerVitality: {fileID: 2745159941720007937}
 --- !u!1 &9148694462821844670
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d42b2f74fabae54e87242590889f480, type: 3}
+  m_Name: PhoneData
+  m_EditorClassIdentifier: Assembly-CSharp::Items.Scripts.ValuablesData
+  itemName: Phone
+  itemValue: 200
+  itemHp: 10
+  itemWeight: 2
+  itemObject: {fileID: 5132949543734680045, guid: a2fc9112d7a81e348ae31b2fe9ce243f, type: 3}
+  itemDamage: 3
+  icon: {fileID: 2800000, guid: dce59b784bd676c4a90d2993cef26d34, type: 3}

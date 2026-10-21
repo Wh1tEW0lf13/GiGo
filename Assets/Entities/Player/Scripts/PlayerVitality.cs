@@ -6,44 +6,45 @@ namespace Entities.Player.Scripts
 {
     public class PlayerVitality : EntitiesVitality
     {
+        [Header("Vitality")]
         [SerializeField] private float maxFood;
         [SerializeField] private float maxWater;
-        [SerializeField] private float _food;
-        [SerializeField] private float _water;
+        [SerializeField] private float food;
+        [SerializeField] private float water;
         private float _foodDepletionRate = 0.1f;
         private float _waterDepletionRate = 0.2f;
 
-        private void Start()
+        private void Awake()
         {
-            _food = maxFood;
-            _water = maxWater;
+            food = maxFood;
+            water = maxWater;
         }
         
         private void Update()
         {
-            _food -= _foodDepletionRate * Time.deltaTime;
-            VitalityBarScript.Instance.ChangeFood((_food/maxFood)*100);
+            food -= _foodDepletionRate * Time.deltaTime;
+            VitalityBarScript.Instance.ChangeFood((food/maxFood)*100);
             
-            _water -= _waterDepletionRate * Time.deltaTime;
-            VitalityBarScript.Instance.ChangeWater((_water/maxWater)*100);
+            water -= _waterDepletionRate * Time.deltaTime;
+            VitalityBarScript.Instance.ChangeWater((water/maxWater)*100);
             
-            if (_food <= 0 || _water <= 0)
+            if (food <= 0 || water <= 0)
             {
                 currentHealth -= 0.1f * Time.deltaTime;
                 CheckHealth();
             }
         }
         
-        protected void ConsumeFood(float food, float water)
+        public void ConsumeFood(float ateFood, float drankWater)
         {
-            _food += food;
+            food += ateFood;
             if (food > maxFood)
             {
                 food = maxFood;
             }
-            VitalityBarScript.Instance.ChangeFood((food/maxFood)*100);
+            VitalityBarScript.Instance.ChangeFood((ateFood/maxFood)*100);
             
-            _water += water;
+            water += drankWater;
             if (water > maxWater)
             {
                 water = maxWater;
