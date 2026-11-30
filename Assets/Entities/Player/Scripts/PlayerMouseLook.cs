@@ -1,35 +1,46 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMouseLook : MonoBehaviour
+namespace Entities.Player.Scripts
 {
-    InputAction _inputForMouse;
-    [SerializeField] private float sensitivity = 100f;
-    private float xRotation = 0f;
-    private Transform body;
-    void Start()
+    public class PlayerMouseLook : MonoBehaviour
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        _inputForMouse = InputSystem.actions.FindAction("Look");
-        body = transform.parent.GetComponentInParent<Transform>();
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        Vector2 lookInput = _inputForMouse.ReadValue<Vector2>();
+        private InputAction _inputForMouse;
+        [SerializeField] private float sensitivity = 0.1f;
+        private float _xRotation;
+        private float _yRotation;
+        private Transform _body;
+        private void Start()
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            _inputForMouse = InputSystem.actions.FindAction("Look");
+            
+            if (_body == null)
+            {
+                Rigidbody rb = GetComponentInParent<Rigidbody>();
+                _body = rb != null ? rb.transform : transform.parent;
+            }
+            
+            if (_body != null)
+            {
+                _yRotation = _body.eulerAngles.y;
+            }
+        }
+        // Update is called once per frame
+        private void Update()
+        {
+            var lookInput = _inputForMouse.ReadValue<Vector2>();
 
-        float mouseX = lookInput.x * sensitivity * Time.deltaTime;
-        float mouseY = lookInput.y * sensitivity * Time.deltaTime;
+            var mouseX = lookInput.x * sensitivity;
+            var mouseY = lookInput.y * sensitivity;
 
-        xRotation -= mouseY;
-        xRotation = Math.Clamp(xRotation, -90f, 90f);
+            _xRotation -= mouseY;
+            _xRotation = Math.Clamp(_xRotation, -90f, 90f);
+            
+            _yRotation += mouseX;
         
-        transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        
-        body.Rotate(Vector3.up * mouseX);
-
+            transform.localRotation = Quaternion.Euler(_xRotation, _yRotation, 0f);
+        }
     }
-    
 }

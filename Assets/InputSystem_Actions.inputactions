@@ -122,6 +122,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "CloseApplication",
+                    "type": "Button",
+                    "id": "275b7cc4-63f8-494d-a785-31ba2ad29cfa",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -628,6 +637,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Consumption",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5fa03b0c-6dcd-444d-bc56-b757e8895142",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CloseApplication",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

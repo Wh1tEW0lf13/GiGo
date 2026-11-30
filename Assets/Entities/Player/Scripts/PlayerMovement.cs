@@ -11,8 +11,10 @@ namespace Entities.Player.Scripts
         private InputAction _inputForJump;
         private InputAction _inputForSprint;
         private InputAction _inputForFlashlight;
+        private InputAction _closeApplication;
         
         private Rigidbody _rb;
+        private bool _isSprinting;
         
         [Header("Stamina")]
         public float currentStamina;
@@ -31,7 +33,7 @@ namespace Entities.Player.Scripts
 
         [Header("Other")]
         [SerializeField] private bool isGrounded;
-        [SerializeField] private PlayerFlashlight flashlight;
+        [SerializeField] private Transform cameraTransform;
         
         private void Awake()
         {
@@ -40,46 +42,58 @@ namespace Entities.Player.Scripts
             _inputForJump = InputSystem.actions.FindAction("Jump");
             _inputForSprint = InputSystem.actions.FindAction("Sprint");
             _inputForFlashlight = InputSystem.actions.FindAction("Flashlight");
-
+            _closeApplication = InputSystem.actions.FindAction("CloseApplication");
             currentStamina = maxStamina;
         }
 
         private void Update()
         {
-            if (staminaRecoveryDelay <= 0)
+            _playerMove = _inputForMove.ReadValue<Vector2>();
+            
+            Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+            Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+
+            _movement = (camRight * _playerMove.x) + (camForward * _playerMove.y);
+            
+            var wantsToSprint = _inputForSprint.IsInProgress() && _playerMove.sqrMagnitude > 0.01f;
+
+            if (wantsToSprint && currentStamina > 0f)
             {
-                StaminaRecovery(staminaRecoveryMultiple);
+                _isSprinting = true;
+                UseStamina(playerSprintStaminaCost);
+                staminaRecoveryDelay = staminaRecoveryTime;
             }
             else
             {
-                staminaRecoveryDelay -= Time.deltaTime;
+                _isSprinting = false;
+
+                if (staminaRecoveryDelay <= 0f)
+                {
+                    StaminaRecovery(staminaRecoveryMultiple);
+                }
+                else
+                {
+                    staminaRecoveryDelay -= Time.deltaTime;
+                }
             }
         }
         
         private void FixedUpdate()
         {
-            _playerMove = _inputForMove.ReadValue<Vector2>();
-            _movement = (transform.right * _playerMove.x) + (transform.forward * _playerMove.y);
-            if (_inputForSprint.IsInProgress() && currentStamina > 0)
-            {
-                Walking(_movement, _rb, playerSprintSpeed);
-                UseStamina(playerSprintStaminaCost);
-                staminaRecoveryDelay = staminaRecoveryTime;
-            }
-            else
-                Walking(_movement, _rb, playerWalkingSpeed);
+            var currentSpeed = _isSprinting ? playerSprintSpeed : playerWalkingSpeed;
+            Walking(_movement, _rb, currentSpeed);
         }
 
         private void OnEnable()
         {
             _inputForJump.performed += OnJump;
-            _inputForFlashlight.performed += OnFlashlight;
+            _closeApplication.performed += CloseApplication;
         }
 
         private void OnDisable()
         {
             _inputForJump.performed -= OnJump;
-            _inputForFlashlight.performed -= OnFlashlight;
+            _closeApplication.performed -= CloseApplication;
         }
 
         private void OnJump(InputAction.CallbackContext context)
@@ -90,36 +104,35 @@ namespace Entities.Player.Scripts
                 Jumping(_rb, playerJumpHeight);
             }
         }
-
-        private void OnFlashlight(InputAction.CallbackContext context)
-        {
-            flashlight.EnableOrDisableLight();
-        }
         
         private void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.CompareTag("Ground"))
+            if (!isGrounded && collision.gameObject.CompareTag("Ground"))
                 isGrounded = true;
         }
 
         private void StaminaRecovery(float multiplier)
         {
-            if (currentStamina <= maxStamina && staminaRecoveryDelay <= 0)
+            if (staminaRecoveryDelay <= 0)
             {
                 currentStamina += 1f * multiplier * Time.deltaTime;
+                currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+                
                 VitalityBarScript.Instance.ChangeSprint((currentStamina/maxStamina)*100);
             }
         }
 
         private void UseStamina(float multiplier)
         {
-            if(currentStamina > 0)
-                currentStamina -= multiplier * Time.deltaTime;
-            if (currentStamina < 0)
-            {
-                currentStamina = 0f;
-            }
+            currentStamina -= multiplier * Time.deltaTime;
+            currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+            
             VitalityBarScript.Instance.ChangeSprint((currentStamina/maxStamina)*100);
+        }
+
+        private static void CloseApplication(InputAction.CallbackContext context)
+        {
+            Application.Quit();
         }
     }
 }

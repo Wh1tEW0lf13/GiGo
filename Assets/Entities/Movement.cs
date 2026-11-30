@@ -7,7 +7,10 @@ namespace Entities
     
         protected void Walking(Vector3 mobility, Rigidbody rb, float speed)
         {
-            rb.MovePosition(rb.position + mobility * (speed * Time.fixedDeltaTime));
+            var targetVelocity = new Vector3(mobility.x * speed, rb.linearVelocity.y, mobility.z * speed);
+
+            const float accelerationRate = 10f;
+            rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVelocity, accelerationRate * Time.fixedDeltaTime);
         }
 
         protected void Jumping(Rigidbody rb, float jumpHeight)

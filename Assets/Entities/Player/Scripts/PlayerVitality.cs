@@ -1,6 +1,5 @@
 using UI.Scripts;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Entities.Player.Scripts
 {
@@ -11,8 +10,11 @@ namespace Entities.Player.Scripts
         [SerializeField] private float maxWater;
         [SerializeField] private float food;
         [SerializeField] private float water;
-        private float _foodDepletionRate = 0.1f;
-        private float _waterDepletionRate = 0.2f;
+        [SerializeField] private float healthDepletionRate = 1f;
+        [SerializeField] private float foodDepletionRate = 0.1f;
+        [SerializeField] private float waterDepletionRate = 0.2f;
+        
+        
 
         private void Awake()
         {
@@ -22,33 +24,35 @@ namespace Entities.Player.Scripts
         
         private void Update()
         {
-            food -= _foodDepletionRate * Time.deltaTime;
+            food -= foodDepletionRate * Time.deltaTime; 
+            food = Mathf.Clamp(food, 0, maxFood);
+            
             VitalityBarScript.Instance.ChangeFood((food/maxFood)*100);
             
-            water -= _waterDepletionRate * Time.deltaTime;
+            water -= waterDepletionRate * Time.deltaTime;
+            water = Mathf.Clamp(water, 0, maxWater);
+                
             VitalityBarScript.Instance.ChangeWater((water/maxWater)*100);
             
             if (food <= 0 || water <= 0)
             {
-                currentHealth -= 0.1f * Time.deltaTime;
-                CheckHealth();
+                currentHealth -= healthDepletionRate * Time.deltaTime;
+                VitalityBarScript.Instance.ChangeHealth(currentHealth);
+                
+                IsDead();
             }
         }
         
         public void ConsumeFood(float ateFood, float drankWater)
         {
             food += ateFood;
-            if (food > maxFood)
-            {
-                food = maxFood;
-            }
-            VitalityBarScript.Instance.ChangeFood((ateFood/maxFood)*100);
+            food = Mathf.Clamp(food, 0, maxFood);
+            
+            VitalityBarScript.Instance.ChangeFood((food/maxFood)*100);
             
             water += drankWater;
-            if (water > maxWater)
-            {
-                water = maxWater;
-            }
+            water = Mathf.Clamp(water, 0, maxWater);
+            
             VitalityBarScript.Instance.ChangeWater((water/maxWater)*100);
         }
     }
