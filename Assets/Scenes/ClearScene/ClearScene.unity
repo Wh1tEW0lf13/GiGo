@@ -325,7 +325,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager.Settings.WorldSettings
   numberOfRooms: 1000
   seed: 5
-  randomSeed: 0
+  randomSeed: 1
   numberOfValuables: 1000
   valuableSpawnerTag: ItemSpawnPoint
   roomLayerMask:

@@ -37,6 +37,8 @@ namespace Entities.Player.Scripts
             if (food <= 0 || water <= 0)
             {
                 currentHealth -= healthDepletionRate * Time.deltaTime;
+                currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+                
                 VitalityBarScript.Instance.ChangeHealth(currentHealth);
                 
                 IsDead();

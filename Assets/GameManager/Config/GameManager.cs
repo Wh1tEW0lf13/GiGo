@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using GameManager.ProceduralSpawnerScripts.ItemsSpawner.Scripts;
+using GameManager.ProceduralSpawnerScripts.ItemsSpawner;
 using GameManager.ProceduralSpawnerScripts.RoomSpawner;
 using Unity.AI.Navigation;
 using UnityEngine;

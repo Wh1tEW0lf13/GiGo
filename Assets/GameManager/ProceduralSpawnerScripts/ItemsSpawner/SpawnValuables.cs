@@ -3,16 +3,13 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace GameManager.ProceduralSpawnerScripts.ItemsSpawner.Scripts
+namespace GameManager.ProceduralSpawnerScripts.ItemsSpawner
 {
     public class SpawnValuables : MonoBehaviour
     {
-        private static int _yieldTimer = 50;
         public static IEnumerator PlaceValuables(int numberOfValuables, List<Vector3> itemsSpawnPoints, List<GameObject> allValuablePrefabs, int seed, bool randomSeed)
         {
-            var stopwatch = Stopwatch.StartNew();
             var rng = randomSeed ? new System.Random() : new System.Random(seed);
-            var i = 0;
             
             numberOfValuables = numberOfValuables > itemsSpawnPoints.Count ? itemsSpawnPoints.Count : numberOfValuables;
             
@@ -30,15 +27,11 @@ namespace GameManager.ProceduralSpawnerScripts.ItemsSpawner.Scripts
                 
                 Instantiate(randomPrefab, spawnerPosition, randomPrefab.transform.rotation);
                 numberOfValuables--;
+
+                if (numberOfValuables % 50 == 0)
+                    yield return null;
             }
-            
-            stopwatch.Stop();
-            i++;
-            if (i > _yieldTimer)
-            {
-                i = 0;
-                yield return null;
-            }
+            yield return null;
         }
 
         private static float CorrectItemPosition(GameObject item)

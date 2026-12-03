@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using GameManager.ProceduralSpawnerScripts.RoomSpawner.Scripts;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace GameManager.ProceduralSpawnerScripts.RoomSpawner
 {
@@ -85,11 +87,9 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner
                 }
 
                 i++;
-                if(i >= _yieldTimer)
-                {
-                    i = 0;
-                    yield return null;
-                }
+                if (i < _yieldTimer) continue;
+                i = 0;
+                yield return null;
             }
 
             foreach (var room in _queueForRooms)
@@ -98,7 +98,6 @@ namespace GameManager.ProceduralSpawnerScripts.RoomSpawner
                 BlockAllDoors(connectors);
             }
             _queueForRooms.Clear();
-
             yield return null;
         }
 
